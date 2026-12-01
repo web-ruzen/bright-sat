@@ -14,7 +14,7 @@ module.exports = L.handler(["POST"], async (req, res) => {
 
   if (username === L.ADMIN_USER) {
     const { adminPass } = L.env();
-    if (!adminPass) throw L.httpError(500, "Server sozlanmagan");
+    if (!adminPass) throw L.httpError(500, "Server sozlanmagan: ADMIN_PASSWORD kiritilmagan.");
     if (!L.safeEq(password, adminPass)) throw L.httpError(401, BAD);
     L.setSession(res, { u: L.ADMIN_USER, i: null, r: "admin" });
     return L.send(res, 200, { user: { username: L.ADMIN_USER, role: "admin" } });

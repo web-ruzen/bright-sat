@@ -28,7 +28,8 @@ function env() {
 /* ---------- Supabase (PostgREST) ---------- */
 async function sb(path, opts = {}) {
   const { url, key } = env();
-  if (!url || !key) throw httpError(500, "Server sozlanmagan");
+  if (!url) throw httpError(500, "Server sozlanmagan: SUPABASE_URL kiritilmagan.");
+  if (!key) throw httpError(500, "Server sozlanmagan: SUPABASE_KEY kiritilmagan.");
   const headers = { apikey: key, "Content-Type": "application/json", ...(opts.headers || {}) };
   if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key; // eski JWT turdagi kalit
   const r = await fetch(url + "/rest/v1/" + path, {
@@ -86,7 +87,7 @@ function safeEq(a, b) {
 /* ---------- Sessiya (imzolangan cookie) ---------- */
 function secret() {
   const s = env().secret;
-  if (s.length < 16) throw httpError(500, "Server sozlanmagan");
+  if (s.length < 16) throw httpError(500, "Server sozlanmagan: SESSION_SECRET kiritilmagan yoki 16 belgidan qisqa.");
   return s;
 }
 function sign(payload) {
