@@ -19,7 +19,7 @@ module.exports = L.handler(["POST"], async (req, res) => {
     body: { username, password_hash: L.hashPassword(password), role: "user" },
   });
   if (r.status === 409) throw L.httpError(409, "Bu login band. Boshqasini tanlang.");
-  if (!r.ok || !r.data || !r.data[0]) throw L.httpError(502, "Hisob yaratib bo'lmadi. Keyinroq urinib ko'ring.");
+  if (!r.ok || !r.data || !r.data[0]) throw L.dbErr(r, "Hisob yaratib bo'lmadi.");
 
   L.setSession(res, { u: username, i: r.data[0].id, r: "user" });
   L.send(res, 201, { user: { username, role: "user" } });

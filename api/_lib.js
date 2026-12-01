@@ -42,12 +42,20 @@ async function sb(path, opts = {}) {
   return { status: r.status, ok: r.ok, data };
 }
 
+// Bazadan kelgan xatoni qisqa tashxis bilan qaytaradi (maxfiy ma'lumotsiz) va logga yozadi.
+function dbErr(r, what) {
+  const d = r && r.data && typeof r.data === "object" ? r.data : {};
+  const msg = String(d.message || (typeof r.data === "string" ? r.data : "") || "").slice(0, 90);
+  console.error("Supabase xato:", what, r && r.status, d.code || "", msg);
+  return httpError(502, what + " [baza: " + (r ? r.status : "?") + (d.code ? " " + d.code : "") + (msg ? ", " + msg : "") + "]");
+}
+
 // Supabase bir so'rovda 1000 tagacha qator qaytaradi; hammasini sahifalab olamiz.
 async function sbAll(path) {
   const out = [];
   for (let offset = 0; offset < 20000; offset += 1000) {
     const r = await sb(path + (path.includes("?") ? "&" : "?") + "limit=1000&offset=" + offset);
-    if (!r.ok) throw httpError(502, "Bazadan o'qib bo'lmadi");
+    if (!r.ok) throw dbErr(r, "Bazadan o'qib bo'lmadi");
     out.push(...r.data);
     if (r.data.length < 1000) break;
   }
@@ -125,7 +133,7 @@ async function requireUser(req, res, { role, check = true } = {}) {
   if (role && s.r !== role) throw httpError(403, "Bu amal uchun ruxsat yo'q.");
   if (s.r === "user" && check) {
     const r = await sb("users?select=id&id=eq." + encodeURIComponent(s.i) + "&limit=1");
-    if (!r.ok) throw httpError(502, "Bazadan o'qib bo'lmadi");
+    if (!r.ok) throw dbErr(r, "Bazadan o'qib bo'lmadi");
     if (!r.data.length) { clearSession(res); throw httpError(401, "Hisob topilmadi. Qayta kiring."); }
   }
   return s;
@@ -183,7 +191,7 @@ function handler(methods, fn) {
 }
 
 module.exports = {
-  WORDS, ADMIN_USER, RESERVED, httpError, env, sb, sbAll,
+  WORDS, ADMIN_USER, RESERVED, httpError, dbErr, env, sb, sbAll,
   hashPassword, verifyPassword, DUMMY_HASH, safeEq,
   setSession, clearSession, getSession, requireUser,
   send, body, ip, normUser, validUsername, validPassword, limit, handler,

@@ -22,7 +22,7 @@ module.exports = L.handler(["POST"], async (req, res) => {
 
   if (!L.validUsername(username)) { L.verifyPassword(password, L.DUMMY_HASH); throw L.httpError(401, BAD); }
   const r = await L.sb("users?select=id,username,password_hash,role&username=eq." + encodeURIComponent(username) + "&limit=1");
-  if (!r.ok) throw L.httpError(502, "Bazaga ulanib bo'lmadi. Keyinroq urinib ko'ring.");
+  if (!r.ok) throw L.dbErr(r, "Bazaga ulanib bo'lmadi.");
   const u = r.data[0];
   const ok = L.verifyPassword(password, u ? u.password_hash : L.DUMMY_HASH);
   if (!u || !ok) throw L.httpError(401, BAD);
