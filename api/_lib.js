@@ -28,7 +28,11 @@ function env() {
 /* ---------- Supabase (PostgREST) ---------- */
 async function sb(path, opts = {}) {
   const { url, key } = env();
-  if (!url) throw httpError(500, "Server sozlanmagan: SUPABASE_URL kiritilmagan.");
+  if (!url) {
+    // Faqat o'zgaruvchi NOMLARI ko'rsatiladi (qiymati hech qachon).
+    const names = Object.keys(process.env).filter((k) => /supa|url|session|admin/i.test(k) && !/^(VERCEL_URL|VERCEL_BRANCH_URL|VERCEL_PROJECT_PRODUCTION_URL)$/.test(k));
+    throw httpError(500, "Server sozlanmagan: SUPABASE_URL kiritilmagan. [muhit: " + (process.env.VERCEL_ENV || "?") + ", deploy: " + String(process.env.VERCEL_GIT_COMMIT_SHA || "?").slice(0, 7) + ", topilgan nomlar: " + (names.join(", ") || "yo'q") + "]");
+  }
   if (!key) throw httpError(500, "Server sozlanmagan: SUPABASE_KEY kiritilmagan.");
   const headers = { apikey: key, "Content-Type": "application/json", ...(opts.headers || {}) };
   if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key; // eski JWT turdagi kalit
