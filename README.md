@@ -1,34 +1,43 @@
 # BRIGHT SAT
 
-SAT inglizcha so'zlarini o'rganish uchun bitta sahifali web-ilova. Interfeys va ta'riflar o'zbekcha, so'zlarning o'zi inglizcha.
+SAT inglizcha so'zlarini o'rganish uchun web-ilova. Interfeys va ta'riflar o'zbekcha, so'zlarning o'zi inglizcha. 2400 ta so'z, login bilan kirish, umumiy reyting va admin paneli bor.
 
-## Fayllar
-- `index.html` — sahifa tuzilmasi
-- `style.css` — dizayn, ranglar, animatsiyalar
-- `script.js` — so'zlar ro'yxati va butun mantiq
-- `vercel.json` — Vercel sozlamasi
-
-Build yoki o'rnatish kerak emas: fayllarni brauzerda ochish yoki Vercel'ga yuklash kifoya.
+## Tuzilishi
+- `index.html`, `style.css`, `script.js` — sahifa, dizayn va butun mantiq.
+- `words/part-00.js … part-15.js` — 2400 ta so'z (har bir faylda 156 tadan, birinchisida 60 ta).
+- `api/` — Vercel serverless funksiyalari (`register`, `login`, `logout`, `me`, `progress`, `leaderboard`, `admin`).
+- `api/_wordlist.json` — server tekshiradigan so'zlar ro'yxati (`words/` dan olingan).
+- `vercel.json` — Vercel sozlamasi.
 
 ## Bo'limlar
-- **Bosh sahifa** — 10 ta oraliq (1–6, 7–12 … 55–60), har birida 6 ta so'z. Oraliqni tanlang, so'zlarni ko'ring va o'rganishni boshlang.
-- **Mashq** — uch rejim:
-  - *Juftlash*: so'zni ma'nosi bilan juftlang.
-  - *Eslash*: ta'rifga qarab inglizcha so'zni yozing.
-  - *Kontekstda*: gapdagi bo'sh joyga mos so'zni tanlang (javobdan keyin gapning tarjimasi chiqadi).
-- **So'zlar** — 60 ta so'zning to'liq ro'yxati va qidiruv.
-- **Natijalar** — o'rganilgan so'zlar va oraliqlar bo'yicha holat.
-- **Tungi rejim** tugmasi yuqorida.
+- **Bosh sahifa** — 400 ta oraliq (har birida 6 ta so'z), 20 tadan sahifalangan, so'z raqamiga o'tish maydoni bor.
+- **Mashq** — Juftlash, Eslash, Kontekstda.
+- **So'zlar** — 2400 ta so'zning ro'yxati va qidiruv.
+- **Natijalar** — o'rganilgan so'zlar, har 60 ta so'z bo'yicha holat.
+- **Reyting** — eng ko'p so'z o'rganganlar yuqorida; har 10 soniyada o'zi yangilanadi.
+- **Foydalanuvchilar** (faqat admin) — hamma foydalanuvchining natijasi, parolni almashtirish va o'chirish.
 
 ## Qoidalar
 - So'z 3 marta to'g'ri topilsa, "o'rganilgan" bo'ladi.
-- Natijalar faqat shu brauzerda (`localStorage`) saqlanadi.
-- Animatsiyani o'chirgan foydalanuvchilarda animatsiya ishlamaydi.
+- Reyting o'rganilgan so'zlar soni bo'yicha tuziladi (teng bo'lsa, jarayondagi so'zlar ko'pi yuqorida).
+- Admin: login `bright`. Parol kodda emas, Vercel'dagi `ADMIN_PASSWORD` o'zgaruvchisida saqlanadi.
+- Natijani server hisoblaydi: brauzer faqat "to'g'ri javob" yuboradi, server darajani +1 ga oshiradi (eng ko'pi 3).
+
+## Sozlash (Vercel + Supabase)
+1. Supabase'da loyiha oching va `SQL Editor`da quyidagi jadvallarni yarating: `users`, `progress` va `leaderboard` ko'rinishi (SQL loyiha suhbatida berilgan).
+2. Vercel loyihasida `Settings → Environment Variables` ga qo'shing:
+   - `SUPABASE_URL` — `https://<project-id>.supabase.co`
+   - `SUPABASE_KEY` (yoki `SUPABASE_SERVICE_KEY`) — Supabase'ning **secret / service_role** kaliti
+   - `SESSION_SECRET` — 40 tadan ko'p tasodifiy belgi
+   - `ADMIN_PASSWORD` — admin paroli
+3. GitHub'ga yuborilganda Vercel o'zi qayta joylaydi.
+
+Kalitlarni hech qachon kodga yozmang va GitHub'ga yubormang.
 
 ## So'z qo'shish
-`script.js` boshidagi `PACKS` ro'yxatida har bir paket 6 ta so'zdan iborat. Yangi so'z:
+`words/part-XX.js` fayliga yangi qator qo'shing:
 
 ```js
 ["word", "turi", "o'zbekcha ta'rif", "English sentence with ___", "Gapning o'zbekcha tarjimasi"]
 ```
-Yangi paket qo'shsangiz, oraliq nomlari (11–16 va h.k.) avtomatik hisoblanadi.
+Keyin `api/_wordlist.json` ni yangilang (unga so'zning o'zi qo'shiladi), aks holda server yangi so'z natijasini qabul qilmaydi. Har 6 ta so'z bitta oraliqni tashkil qiladi.

@@ -1,89 +1,58 @@
-/* Har bir so'z: [inglizcha so'z, turi, o'zbekcha ta'rif, inglizcha gap (___), gapning o'zbekcha tarjimasi]. Har bir paketda 6 ta so'z. */
-const PACKS=[
-{words:[
-["ardent","sifat","Qizg'in, g'ayratli; kuchli ishtiyoq bilan.","The senator was an ___ supporter of the bill and spoke for two hours in its defense.","Senator qonunni qizg'in qo'llab-quvvatladi va uni ikki soat himoya qildi."],
-["candid","sifat","Ochiq-oydin, to'g'ri so'zli.","Her ___ review pointed out every weakness in the plan.","Uning ochiq-oydin sharhi rejadagi har bir zaif jihatni ko'rsatdi."],
-["aloof","sifat","Uzoq turuvchi, sovuqqon, odamlardan chetda.","He stayed ___ at the party, watching from the corner.","U ziyofatda chetda turib, burchakdan kuzatib o'tirdi."],
-["wry","sifat","Istehzoli, quruq hazilli.","The author's ___ asides made the dull report enjoyable.","Muallifning istehzoli izohlari zerikarli hisobotni qiziqarli qildi."],
-["sardonic","sifat","Achchiq kinoyali, masxara qiluvchi.","His ___ smile told us he did not believe a word of the promise.","Uning achchiq tabassumi va'daning bir og'iz so'ziga ham ishonmasligini bildirdi."],
-["earnest","sifat","Jiddiy va samimiy.","The student made an ___ effort to understand the proof.","Talaba isbotni tushunish uchun jiddiy harakat qildi."]]},
-{words:[
-["corroborate","fe'l","Qo'shimcha dalil bilan tasdiqlash.","A second witness came forward to ___ her account.","Ikkinchi guvoh uning bayonini tasdiqlash uchun chiqdi."],
-["refute","fe'l","Rad etish, xato ekanini isbotlash.","The new data ___ the earlier hypothesis.","Yangi ma'lumotlar avvalgi farazni rad etdi."],
-["tenuous","sifat","Zaif, asossiz, ishonchsiz.","The link between the two events is ___ at best.","Ikki voqea orasidagi bog'liqlik eng yaxshi holda ham juda zaif."],
-["cogent","sifat","Ravshan, mantiqli va ishonarli.","She made a ___ case for extending the deadline.","U muddatni uzaytirish uchun ishonarli dalil keltirdi."],
-["substantiate","fe'l","Dalil bilan asoslash.","You will need records to ___ that figure.","Bu raqamni asoslash uchun sizga hujjatlar kerak bo'ladi."],
-["fallacy","ot","Xato fikr yoki noto'g'ri mantiq.","It is a ___ to assume that correlation means causation.","O'zaro bog'liqlik sababiyatni bildiradi deb o'ylash xatodir."]]},
-{words:[
-["ephemeral","sifat","Qisqa muddatli, o'tkinchi.","The fame of a viral video is often ___.","Viral videoning mashhurligi ko'pincha qisqa umrli bo'ladi."],
-["transient","sifat","Vaqtinchalik, doimiy bo'lmagan.","The town's ___ population of seasonal workers leaves each fall.","Shahardagi vaqtinchalik mavsumiy ishchilar har kuzda ketib qoladi."],
-["burgeon","fe'l","Tez o'sib rivojlanmoq.","Small businesses began to ___ along the new highway.","Yangi shosse bo'ylab kichik bizneslar tez o'sa boshladi."],
-["dwindle","fe'l","Asta-sekin kamayib bormoq.","Hope began to ___ as the days passed without news.","Xabarsiz kunlar o'tgani sari umid so'na boshladi."],
-["nascent","sifat","Endigina paydo bo'layotgan.","The ___ movement had only a few dozen members.","Endigina shakllanayotgan harakatda atigi bir necha o'nlab a'zo bor edi."],
-["obsolete","sifat","Eskirgan, endi ishlatilmaydigan.","Film cameras were nearly ___ by the early 2000s.","Plyonkali kameralar 2000-yillar boshiga kelib deyarli eskirgan edi."]]},
-{words:[
-["frugal","sifat","Tejamkor, pulni ehtiyot qiladigan.","Growing up poor made her ___ with every dollar.","Kambag'al o'sgani uni har bir dollarni tejashga o'rgatdi."],
-["austere","sifat","Sodda, qattiqqo'l, hashamsiz.","The monk lived in an ___ cell with a single bed.","Rohib bitta to'shakli sodda xujrada yashadi."],
-["lavish","sifat","Dabdabali, serhasham, saxovatli.","The wedding was a ___ affair with a hundred courses.","To'y yuz xil taomli dabdabali marosim bo'ldi."],
-["ostentatious","sifat","Ko'zga tashlanuvchi, o'zini ko'rsatishga qaratilgan.","His ___ yacht was the largest in the harbor.","Uning ko'zga tashlanadigan yaxtasi portdagi eng kattasi edi."],
-["prudent","sifat","Hushyor, kelajakni o'ylaydigan.","It is ___ to save part of every paycheck.","Har bir maoshning bir qismini jamg'arish aqllilikdir."],
-["profuse","sifat","Mo'l, behisob.","He offered ___ apologies for arriving late.","U kechikkani uchun ko'p-ko'p uzr so'radi."]]},
-{words:[
-["appease","fe'l","Talabiga ko'nib tinchitmoq.","The manager tried to ___ the angry customer with a refund.","Menejer g'azablangan mijozni pulini qaytarib tinchitmoqchi bo'ldi."],
-["mitigate","fe'l","Yengillashtirmoq, zararni kamaytirmoq.","Planting trees can ___ the effects of flooding.","Daraxt ekish suv toshqini oqibatlarini yengillashtirishi mumkin."],
-["exacerbate","fe'l","Yomonlashtirmoq, battar qilmoq.","Skipping sleep will only ___ your headache.","Uxlamaslik faqat boshingiz og'rig'ini battar qiladi."],
-["placate","fe'l","Jahlini bosmoq, tinchlantirmoq.","A kind word was enough to ___ the crying child.","Yig'layotgan bolani tinchlantirish uchun mehrli so'z yetarli bo'ldi."],
-["volatile","sifat","Tez o'zgaruvchan, beqaror.","The ___ market swung sharply from one day to the next.","Beqaror bozor kundan-kunga keskin tebrandi."],
-["amicable","sifat","Do'stona, nizosiz.","The two companies reached an ___ settlement.","Ikki kompaniya do'stona kelishuvga erishdi."]]},
-{words:[
-["erudite","sifat","Chuqur bilimli, ilmli.","The ___ professor quoted sources in four languages.","Ilmli professor to'rt tildagi manbalardan iqtibos keltirdi."],
-["pedantic","sifat","Mayda qoidalarga haddan ortiq yopishuvchi.","Correcting every comma in a casual note seems ___.","Oddiy xatdagi har bir vergulni tuzatish mayda-chuydalikdek tuyuladi."],
-["astute","sifat","Zukko, muhim narsani tez ilg'ovchi.","An ___ investor, she spotted the risk early.","Zukko investor sifatida u xavfni erta payqadi."],
-["lucid","sifat","Ravon, tushunarli.","The guide gave a ___ explanation of a hard topic.","Qo'llanma murakkab mavzuni ravshan tushuntirdi."],
-["obscure","sifat","Noaniq, yashirin, kam ma'lum.","The meaning of the poem remained ___ to most readers.","She'rning ma'nosi ko'pchilik o'quvchilarga noaniq bo'lib qoldi."],
-["ambivalent","sifat","Ikkilangan, qarama-qarshi his-tuyg'uli.","She felt ___ about leaving the city she loved.","U sevgan shahridan ketish haqida ikkilanib turardi."]]},
-{words:[
-["laconic","sifat","Kam so'zli, qisqa va lo'nda gapiradigan.","His ___ reply, a single word, ended the discussion.","Uning bir og'iz so'zdan iborat lo'nda javobi muhokamani tugatdi."],
-["meticulous","sifat","Juda sinchkov, har bir mayda narsaga e'tiborli.","The ___ editor checked every date and footnote.","Sinchkov muharrir har bir sana va izohni tekshirdi."],
-["benevolent","sifat","Mehribon, yaxshilik qilishga moyil.","A ___ donor paid for the new library.","Mehribon homiy yangi kutubxona uchun pul to'ladi."],
-["cynical","sifat","Shubhachi, hech kimga ishonmaydigan.","He grew ___ about politics after years of broken promises.","Yillar davomida buzilgan va'dalardan so'ng u siyosatga nisbatan shubhachi bo'lib qoldi."],
-["diligent","sifat","Tirishqoq, mehnatsevar.","A ___ student, she reviewed her notes every night.","Tirishqoq talaba sifatida u har kecha konspektlarini takrorlardi."],
-["gregarious","sifat","Odamlar bilan bo'lishni yoqtiradigan, xushmuomala.","The ___ host introduced himself to every guest.","Xushmuomala mezbon har bir mehmon bilan o'zi tanishdi."]]},
-{words:[
-["scrutinize","fe'l","Sinchiklab o'rganmoq, diqqat bilan tekshirmoq.","Auditors ___ every line of the budget.","Auditorlar byudjetning har bir satrini sinchiklab tekshiradi."],
-["elucidate","fe'l","Aniqlashtirib tushuntirmoq, oydinlashtirmoq.","Can you ___ what you meant by that remark?","Bu izohingiz bilan nimani nazarda tutganingizni tushuntirib bera olasizmi?"],
-["undermine","fe'l","Asta-sekin zaiflashtirmoq, ildiziga bolta urmoq.","Constant rumors can ___ trust in a team.","Tinimsiz mish-mishlar jamoaga bo'lgan ishonchni yemirishi mumkin."],
-["advocate","fe'l","G'oyani ochiq qo'llab-quvvatlamoq, targ'ib qilmoq.","Doctors ___ regular exercise for a healthy heart.","Shifokorlar sog'lom yurak uchun muntazam mashq qilishni targ'ib qiladi."],
-["discern","fe'l","Ajrata bilmoq, payqamoq.","It was hard to ___ a face in the dim light.","Xira yorug'likda yuzni payqash qiyin edi."],
-["pervade","fe'l","Hamma joyga singib ketmoq, to'lib ketmoq.","The smell of fresh bread seemed to ___ the whole street.","Yangi non hidi butun ko'chaga singib ketganday edi."]]},
-{words:[
-["arbitrary","sifat","O'zboshimchalik bilan, asossiz tanlangan.","The rule seemed ___ because no one could explain it.","Qoida o'zboshimchalikdek tuyuldi, chunki uni hech kim tushuntira olmasdi."],
-["pragmatic","sifat","Amaliy, natijaga qaraydigan.","She took a ___ approach and chose the cheaper option.","U amaliy yondashib, arzonroq variantni tanladi."],
-["plausible","sifat","Ishonarli, haqiqatga o'xshash.","The detective found the suspect's story ___.","Tergovchi gumondorning hikoyasini ishonarli deb topdi."],
-["inherent","sifat","Ajralmas, tabiatiga xos.","Risk is ___ in any new business.","Xavf har qanday yangi biznesga xosdir."],
-["meager","sifat","Kam, ozg'in, yetarli bo'lmagan.","Their ___ savings barely covered one month's rent.","Ularning oz jamg'armasi zo'rg'a bir oylik ijaraga yetdi."],
-["versatile","sifat","Ko'p qirrali, turli vazifaga moslasha oladigan.","A ___ actor, he played both comedies and dramas.","Ko'p qirrali aktyor sifatida u ham komediya, ham dramada o'ynadi."]]},
-{words:[
-["tentative","sifat","Vaqtincha, qat'iy bo'lmagan; ikkilanib qilingan.","We made ___ plans, pending the weather forecast.","Ob-havo prognozini kutib, taxminiy reja tuzdik."],
-["resilient","sifat","Chidamli, qiyinchilikdan tez tiklanadigan.","Children are often more ___ than adults expect.","Bolalar ko'pincha kattalar o'ylagandan chidamliroq bo'ladi."],
-["scarce","sifat","Kam uchraydigan, tanqis.","Fresh water is ___ in the desert.","Cho'lda toza suv tanqis."],
-["novel","sifat","Yangi, ilgari bo'lmagan.","The team proposed a ___ solution to the old problem.","Jamoa eski muammoga mutlaqo yangi yechim taklif qildi."],
-["ubiquitous","sifat","Hamma joyda uchraydigan.","Smartphones have become ___ in modern life.","Smartfonlar zamonaviy hayotda hamma joyda uchraydigan bo'ldi."],
-["intricate","sifat","Murakkab, nozik naqshli.","The clock's ___ mechanism had hundreds of tiny parts.","Soatning murakkab mexanizmi yuzlab mayda qismdan iborat edi."]]}
-];
-PACKS.forEach((p,i)=>{p.id="p"+(i+1);p.label=(i*6+1)+"–"+(i*6+6);p.words.forEach((w,j)=>w.n=i*6+j+1)});
+/* So'zlar words/part-XX.js fayllarida. Har bir so'z: [inglizcha so'z, turi, o'zbekcha ta'rif, inglizcha gap (___), gapning o'zbekcha tarjimasi]. Har bir paketda 6 ta so'z. */
+const ALL=[];
+Object.keys(window.WORDS_PARTS||{}).map(Number).sort((a,b)=>a-b).forEach(n=>window.WORDS_PARTS[n].forEach(w=>ALL.push(w)));
+const PACKS=[];
+for(let i=0;i<ALL.length;i+=6)PACKS.push({words:ALL.slice(i,i+6)});
+PACKS.forEach((p,i)=>{p.id="p"+(i+1);p.label=(i*6+1)+"–"+(i*6+p.words.length);p.words.forEach((w,j)=>w.n=i*6+j+1)});
+const TOTAL=ALL.length;
 const MODE_NAME={match:"Juftlash",recall:"Eslash",context:"Kontekstda"};
 const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const reduced=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 const replay=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)};
+const fmtDate=iso=>{try{return new Date(iso).toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"})}catch(e){return iso||""}};
+const fmtClock=d=>d.toLocaleTimeString("en-GB");
 
-let mem={};
-try{mem=JSON.parse(localStorage.getItem("bright-sat-v1")||"{}")||{}}catch(e){mem={}}
-const save=()=>{try{localStorage.setItem("bright-sat-v1",JSON.stringify(mem))}catch(e){}};
+/* ---------- server bilan aloqa ---------- */
+let me=null;   // {username, role}
+let mem={};    // {so'z: daraja 0..3} (faqat oddiy foydalanuvchi uchun)
+const queue=[];
+let flushT=null,flushing=false;
+async function api(path,method,data){
+  try{
+    const r=await fetch("/api/"+path,{method:method||"GET",credentials:"same-origin",cache:"no-store",
+      headers:data?{"Content-Type":"application/json"}:undefined,body:data?JSON.stringify(data):undefined});
+    let j=null;try{j=await r.json()}catch(e){}
+    if(r.status===401&&me&&path!=="login"&&path!=="register")sessionLost();
+    return{ok:r.ok,status:r.status,data:j||{}};
+  }catch(e){return{ok:false,status:0,data:{error:"Internet bilan aloqa yo'q. Ulanishni tekshiring."}}}
+}
+function sessionLost(){me=null;mem={};queue.length=0;setChrome();go("auth")}
+
 const lvl=w=>Math.min(3,mem[w]||0);
-const credit=(w,ok)=>{if(ok){mem[w]=Math.min(3,(mem[w]||0)+1);save()}};
+const credit=(w,ok)=>{
+  if(!ok||!me||me.role!=="user")return;
+  mem[w]=Math.min(3,(mem[w]||0)+1);queue.push(w);
+  clearTimeout(flushT);flushT=setTimeout(flush,queue.length>=20?0:1200);
+};
+async function flush(){
+  if(flushing||!queue.length)return;
+  flushing=true;
+  const batch=queue.splice(0,30);
+  const r=await api("progress","POST",{credits:batch});
+  flushing=false;
+  if(!r.ok&&(r.status===0||r.status>=429)){queue.unshift(...batch);clearTimeout(flushT);flushT=setTimeout(flush,6000);return}
+  if(queue.length)flush();
+}
+function flushBeacon(){
+  if(!queue.length||!navigator.sendBeacon)return;
+  navigator.sendBeacon("/api/progress",new Blob([JSON.stringify({credits:queue.splice(0,30)})],{type:"application/json"}));
+}
+window.addEventListener("pagehide",flushBeacon);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flushBeacon()});
+
 const packDone=p=>p.words.filter(w=>lvl(w[0])>=3).length;
 const dots=n=>'<span class="dots" role="img" aria-label="3 tadan '+n+'">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join("")+'</span>';
 const getPack=id=>PACKS.find(p=>p.id===id);
@@ -102,12 +71,71 @@ $("#themeBtn").addEventListener("click",()=>{
 });
 themeLabel();
 
+/* ---------- kirish / ro'yxatdan o'tish ---------- */
+let authMode="login";
+function syncAuth(){
+  $$("[data-auth]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.auth===authMode));
+  const login=authMode==="login";
+  $("#authTitle").textContent=login?"Kirish":"Ro'yxatdan o'tish";
+  $("#authBtn").textContent=login?"Kirish":"Hisob yaratish";
+  $("#authPass").autocomplete=login?"current-password":"new-password";
+  $("#authHint").textContent=login?"Hisobingiz yo'qmi? Yuqoridan \"Ro'yxatdan o'tish\" ni tanlang.":"Login: 3–30 ta kichik lotin harfi, raqam, nuqta yoki pastki chiziq. Parol: kamida 6 ta belgi.";
+  $("#authErr").textContent="";
+}
+$("#authSeg").addEventListener("click",e=>{const b=e.target.closest("[data-auth]");if(!b)return;authMode=b.dataset.auth;syncAuth()});
+$("#authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const u=$("#authUser").value.trim().toLowerCase(),p=$("#authPass").value,err=$("#authErr"),btn=$("#authBtn");
+  if(!u||!p){err.textContent="Login va parolni kiriting.";return}
+  if(authMode==="register"){
+    if(!/^[a-z0-9_.]{3,30}$/.test(u)){err.textContent="Login 3–30 ta kichik lotin harfi, raqam, nuqta yoki pastki chiziqdan iborat bo'lsin.";return}
+    if(p.length<6){err.textContent="Parol kamida 6 ta belgidan iborat bo'lsin.";return}
+  }
+  err.textContent="";btn.disabled=true;
+  const r=await api(authMode,"POST",{username:u,password:p});
+  btn.disabled=false;
+  if(!r.ok){err.textContent=r.data.error||"Xatolik yuz berdi. Qayta urinib ko'ring.";return}
+  $("#authPass").value="";
+  await boot();
+  go(me&&me.role==="admin"?"admin":"home");
+});
+$("#logoutBtn").addEventListener("click",async()=>{
+  flushBeacon();
+  await api("logout","POST",{});
+  me=null;mem={};queue.length=0;setChrome();go("auth");
+});
+
+async function boot(){
+  const r=await api("me");
+  me=r.ok&&r.data.user?r.data.user:null;
+  mem={};
+  if(me&&me.role==="user"){
+    const p=await api("progress");
+    if(p.ok)mem=p.data.levels||{};
+  }
+  setChrome();
+}
+function setChrome(){
+  $$("[data-role]").forEach(a=>{const r=a.dataset.role;a.hidden=!me||(r!=="all"&&r!==me.role)});
+  $("#who").hidden=!me;
+  $("#whoName").textContent=me?me.username:"";
+  $("#heroLine").textContent=TOTAL+" ta so'zdan oraliqni tanlang. Bir vaqtda oltitadan o'rganing.";
+}
+
 /* ---------- bosh sahifa ---------- */
+const PER=20;let rangePage=0;
 function renderHome(){
+  const pages=Math.ceil(PACKS.length/PER);
+  rangePage=Math.max(0,Math.min(rangePage,pages-1));
   const r=$("#ranges");
   r.classList.toggle("enter",animIn);
-  r.innerHTML=PACKS.map((p,i)=>'<button class="range" style="--i:'+i+'" data-i="'+i+'" aria-pressed="'+(i===selIdx)+'"><span class="num">'+p.label+'</span><span class="cnt">'+packDone(p)+'/6</span></button>').join("");
+  r.innerHTML=PACKS.slice(rangePage*PER,rangePage*PER+PER).map((p,k)=>{const i=rangePage*PER+k;
+    return '<button class="range" style="--i:'+k+'" data-i="'+i+'" aria-pressed="'+(i===selIdx)+'"><span class="num">'+p.label+'</span><span class="cnt">'+packDone(p)+'/'+p.words.length+'</span></button>'}).join("");
   animIn=false;
+  $("#pgPrev").disabled=rangePage===0;
+  $("#pgNext").disabled=rangePage>=pages-1;
+  $("#pgInfo").textContent=(rangePage+1)+" / "+pages+" sahifa";
+  $("#jumpIn").max=TOTAL;
   const p=PACKS[selIdx],done=packDone(p);
   const pn=$("#panel");replay(pn,"flipx");
   pn.innerHTML='<div class="eyebrow">Tanlangan oraliq</div><h2>'+p.label+' so\'zlar</h2>'+
@@ -115,15 +143,23 @@ function renderHome(){
     '<div class="actions"><button class="btn primary" data-go="match">'+p.label+' so\'zlarni o\'rganish</button>'+
     '<button class="btn" data-go="recall">Eslash</button><button class="btn" data-go="context">Kontekstda</button></div>'+
     '<ul class="words">'+p.words.map(w=>'<li><span><b>'+esc(w[0])+'</b><em>'+esc(w[1])+'</em></span><span class="def">'+esc(w[2])+'</span>'+dots(lvl(w[0]))+'</li>').join("")+'</ul>'+
-    '<p class="meta">6 ta so\'z · 3 ta mashq rejimi · '+done+' ta o\'rganilgan</p>';
+    '<p class="meta">'+p.words.length+' ta so\'z · 3 ta mashq rejimi · '+done+' ta o\'rganilgan</p>';
 }
 $("#ranges").addEventListener("click",e=>{
   const b=e.target.closest("[data-i]");if(!b)return;
   selIdx=+b.dataset.i;renderHome();
 });
+$("#pgPrev").addEventListener("click",()=>{rangePage--;animIn=true;renderHome()});
+$("#pgNext").addEventListener("click",()=>{rangePage++;animIn=true;renderHome()});
+$("#jump").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=Math.round(+$("#jumpIn").value);if(!n)return;
+  selIdx=Math.floor((Math.max(1,Math.min(TOTAL,n))-1)/6);
+  rangePage=Math.floor(selIdx/PER);animIn=true;renderHome();
+});
 $("#rndBtn").addEventListener("click",()=>{
   let i;do{i=Math.floor(Math.random()*PACKS.length)}while(i===selIdx&&PACKS.length>1);
-  selIdx=i;renderHome();
+  selIdx=i;rangePage=Math.floor(i/PER);animIn=true;renderHome();
 });
 $("#panel").addEventListener("click",e=>{
   const b=e.target.closest("[data-go]");if(!b)return;
@@ -266,43 +302,137 @@ function renderResult(st,score,total,label){
 }
 
 /* ---------- so'zlar ---------- */
-function renderWords(){
+const WORDS_STEP=100;let wordsShown=WORDS_STEP;
+function renderWords(reset){
+  if(reset)wordsShown=WORDS_STEP;
   const q=$("#wq").value.trim().toLowerCase();
-  const all=[];PACKS.forEach(p=>p.words.forEach(w=>all.push(w)));
-  const list=q?all.filter(w=>w[0].includes(q)||w[2].toLowerCase().includes(q)):all;
-  $("#wordsLine").textContent=list.length+" ta so'z ko'rsatilmoqda (jami "+all.length+").";
-  $("#allWords").innerHTML=list.length?list.map(w=>'<li><span class="idx">'+w.n+'</span><span><b>'+esc(w[0])+'</b><em>'+esc(w[1])+'</em></span><span class="def">'+esc(w[2])+'</span>'+dots(lvl(w[0]))+'</li>').join(""):'<li class="none" style="display:block">Hech narsa topilmadi. Boshqa so\'z bilan urinib ko\'ring.</li>';
+  const list=q?ALL.filter(w=>w[0].includes(q)||w[2].toLowerCase().includes(q)):ALL;
+  const part=list.slice(0,wordsShown);
+  const showDots=me&&me.role==="user";
+  $("#wordsLine").textContent=list.length+" ta so'z topildi (jami "+TOTAL+").";
+  $("#allWords").innerHTML=part.length?part.map(w=>'<li><span class="idx">'+w.n+'</span><span><b>'+esc(w[0])+'</b><em>'+esc(w[1])+'</em></span><span class="def">'+esc(w[2])+'</span>'+(showDots?dots(lvl(w[0])):'<span></span>')+'</li>').join(""):'<li class="none" style="display:block">Hech narsa topilmadi. Boshqa so\'z bilan urinib ko\'ring.</li>';
+  const more=$("#moreWords");
+  more.hidden=list.length<=wordsShown;
+  more.textContent="Yana "+Math.min(WORDS_STEP,list.length-wordsShown)+" ta so'zni ko'rsatish";
 }
-$("#wq").addEventListener("input",renderWords);
+$("#wq").addEventListener("input",()=>renderWords(true));
+$("#moreWords").addEventListener("click",()=>{wordsShown+=WORDS_STEP;renderWords(false)});
 
 /* ---------- natijalar ---------- */
 function renderProgress(){
-  const total=PACKS.length*6,done=PACKS.reduce((n,p)=>n+packDone(p),0);
+  const done=PACKS.reduce((n,p)=>n+packDone(p),0);
   const started=PACKS.reduce((n,p)=>n+p.words.filter(w=>lvl(w[0])>0).length,0);
-  $("#stats").innerHTML=[[done,"o'rganilgan so'z"],[started-done,"jarayonda"],[total-started,"boshlanmagan"]].map(s=>'<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join("");
-  const r=$("#rows");r.classList.add("enter");
-  r.innerHTML=PACKS.map((p,i)=>{const d=packDone(p);return '<div class="row" style="--i:'+i+'"><b>'+p.label+'</b><div class="meter"><i style="width:'+(d/6*100)+'%"></i></div><span>'+d+' / 6</span></div>'}).join("");
+  $("#stats").innerHTML=[[done,"o'rganilgan so'z"],[started-done,"jarayonda"],[TOTAL-started,"boshlanmagan"]].map(s=>'<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join("");
+  const G=10,rows=[];
+  for(let g=0;g<PACKS.length;g+=G){
+    const grp=PACKS.slice(g,g+G),cnt=grp.reduce((n,p)=>n+p.words.length,0),d=grp.reduce((n,p)=>n+packDone(p),0);
+    rows.push('<div class="row" style="--i:'+(g/G)+'"><b>'+(g*6+1)+'–'+(g*6+cnt)+'</b><div class="meter"><i style="width:'+(d/cnt*100)+'%"></i></div><span>'+d+' / '+cnt+'</span></div>');
+  }
+  const r=$("#rows");r.classList.add("enter");r.innerHTML=rows.join("");
 }
 let confirmReset=false;
-$("#resetBtn").addEventListener("click",()=>{
+$("#resetBtn").addEventListener("click",async()=>{
   if(!confirmReset){confirmReset=true;$("#resetBtn").textContent="Tasdiqlash uchun yana bosing";return}
-  mem={};save();confirmReset=false;$("#resetBtn").textContent="Natijalarni tozalash";renderProgress();
+  confirmReset=false;$("#resetBtn").textContent="Natijalarni tozalash";
+  queue.length=0;
+  const r=await api("progress","POST",{reset:true});
+  if(r.ok)mem={};
+  renderProgress();
+});
+
+/* ---------- reyting ---------- */
+let boardT=null;
+async function loadBoard(){
+  const r=await api("leaderboard");
+  const list=$("#boardList");
+  if(!r.ok){list.innerHTML='<li class="none">'+esc(r.data.error||"Reytingni yuklab bo'lmadi.")+'</li>';return}
+  const d=r.data;
+  list.innerHTML=d.top.length?d.top.map(u=>'<li'+(me&&u.username===me.username?' class="me"':'')+'><span class="rk">'+u.rank+'</span><span class="nm">'+esc(u.username)+(me&&u.username===me.username?'<i>siz</i>':'')+'</span><span class="n"><b>'+u.learned+'</b> o\'rganilgan</span><span class="n2">'+u.started+' ta boshlangan</span></li>').join(""):'<li class="none">Hozircha hech kim natija to\'plamagan.</li>';
+  $("#boardMe").textContent=me&&me.role==="user"?(d.me?"Sizning o'rningiz: "+d.me.rank+"-o'rin, "+d.me.learned+" ta so'z o'rganilgan. Ishtirokchilar: "+d.total+" ta.":"Hali reytingda emassiz."):"Ishtirokchilar: "+d.total+" ta.";
+  $("#boardMeta").textContent="Har 10 soniyada o'zi yangilanadi. Oxirgi yangilanish: "+fmtClock(new Date());
+}
+
+/* ---------- admin ---------- */
+let adminT=null,adminUsers=[],adminSel=null,confirmDel=false;
+async function loadAdmin(){
+  const r=await api("admin");
+  if(!r.ok){$("#adminList").innerHTML='<li class="none">'+esc(r.data.error||"Yuklab bo'lmadi.")+'</li>';return}
+  adminUsers=r.data.users;
+  $("#adminLine").textContent="Foydalanuvchilar: "+adminUsers.length+" ta. Ro'yxat har 10 soniyada o'zi yangilanadi.";
+  renderAdminList();
+}
+function renderAdminList(){
+  const q=$("#aq").value.trim().toLowerCase();
+  const list=q?adminUsers.filter(u=>u.username.includes(q)):adminUsers;
+  $("#adminList").innerHTML=list.length?list.map(u=>'<li><button type="button" class="row-btn" data-u="'+esc(u.username)+'" aria-pressed="'+(u.username===adminSel)+'"><span class="rk">'+u.rank+'</span><span class="nm">'+esc(u.username)+'</span><span class="n"><b>'+u.learned+'</b> o\'rganilgan</span><span class="n2">'+u.started+' boshlangan</span></button></li>').join(""):'<li class="none">'+(adminUsers.length?"Hech narsa topilmadi.":"Hali foydalanuvchi yo'q.")+'</li>';
+}
+$("#aq").addEventListener("input",renderAdminList);
+$("#adminList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-u]");if(!b)return;
+  adminSel=b.dataset.u;confirmDel=false;renderAdminList();loadAdminDetail();
+});
+async function loadAdminDetail(){
+  const box=$("#adminDetail");
+  if(!adminSel){box.innerHTML='<div class="eyebrow">Tanlang</div><p class="meta">Natijalarini ko\'rish uchun ro\'yxatdan foydalanuvchini tanlang.</p>';return}
+  const name=adminSel;
+  const r=await api("admin?user="+encodeURIComponent(name));
+  if(adminSel!==name)return;
+  if(!r.ok){box.innerHTML='<p class="fb bad">'+esc(r.data.error||"Yuklab bo'lmadi.")+'</p>';return}
+  const d=r.data;
+  const info=new Map(ALL.map(w=>[w[0],w]));
+  box.innerHTML='<div class="eyebrow">Foydalanuvchi</div><h2>'+esc(d.username)+'</h2>'+
+    '<p class="adm-facts"><span><b>'+d.learned+'</b> o\'rganilgan</span><span><b>'+d.started+'</b> boshlangan</span><span>Ro\'yxatdan o\'tgan: <b>'+esc(fmtDate(d.created_at))+'</b></span></p>'+
+    '<ul class="words">'+(d.words.length?d.words.slice(0,300).map(w=>{const x=info.get(w.word);return '<li><span><b>'+esc(w.word)+'</b>'+(x?'<em>'+esc(x[2].replace(/[.]$/,""))+'</em>':'')+'</span>'+dots(w.level)+'</li>'}).join(""):'<li><span class="meta">Hali so\'z boshlanmagan.</span></li>')+'</ul>'+
+    (d.words.length>300?'<p class="meta">Eng so\'nggi 300 ta so\'z ko\'rsatildi (jami '+d.words.length+').</p>':'')+
+    '<div class="adm-tools"><form class="row2" id="passForm"><div class="field" style="flex:1 1 180px"><label class="lbl" for="newPass">Yangi parol</label><input type="text" id="newPass" autocomplete="off" maxlength="100"></div><button class="btn" type="submit">Parolni almashtirish</button></form>'+
+    '<p class="fb" id="admMsg" aria-live="polite"></p>'+
+    '<div><button type="button" class="btn danger" id="delBtn">Foydalanuvchini o\'chirish</button></div></div>';
+}
+$("#adminDetail").addEventListener("submit",async e=>{
+  if(e.target.id!=="passForm")return;
+  e.preventDefault();
+  const msg=$("#admMsg"),p=$("#newPass").value;
+  if(p.length<6){msg.className="fb bad";msg.textContent="Parol kamida 6 ta belgidan iborat bo'lsin.";return}
+  const r=await api("admin","POST",{action:"setpass",username:adminSel,password:p});
+  msg.className="fb "+(r.ok?"good":"bad");
+  msg.textContent=r.ok?"Parol almashtirildi.":(r.data.error||"Xatolik yuz berdi.");
+  if(r.ok)$("#newPass").value="";
+});
+$("#adminDetail").addEventListener("click",async e=>{
+  if(e.target.id!=="delBtn")return;
+  const b=e.target;
+  if(!confirmDel){confirmDel=true;b.textContent="“"+adminSel+"” ni o'chirish uchun yana bosing";return}
+  const r=await api("admin","POST",{action:"delete",username:adminSel});
+  confirmDel=false;
+  if(r.ok){adminSel=null;await loadAdmin();loadAdminDetail()}
+  else{const m=$("#admMsg");m.className="fb bad";m.textContent=r.data.error||"O'chirib bo'lmadi.";b.textContent="Foydalanuvchini o'chirish"}
 });
 
 /* ---------- yo'naltirish ---------- */
-const VIEWS=["home","practice","words","progress"];
+const VIEWS=["auth","home","practice","words","board","progress","admin"];
+const ALLOWED={user:["home","practice","words","board","progress"],admin:["admin","board","words"]};
 let lastView=null;
+function go(v){if(location.hash.slice(1)===v)route();else location.hash=v}
 function route(){
-  const h=(location.hash||"#home").slice(1);
-  const v=VIEWS.includes(h)?h:"home";
+  let v=(location.hash||"#home").slice(1);
+  if(!VIEWS.includes(v))v="home";
+  if(!me){if(v!=="auth"){location.hash="auth";return}}
+  else{const ok=ALLOWED[me.role];if(!ok.includes(v)){location.hash=ok[0];return}}
+  clearInterval(boardT);clearInterval(adminT);
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
-  document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $$("[data-nav]").forEach(a=>{if(a.dataset.nav===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v!==lastView)replay($("#v-"+v),"view-in");
+  if(v==="auth"){syncAuth();setTimeout(()=>$("#authUser").focus({preventScroll:true}),0)}
   if(v==="home"){animIn=v!==lastView;renderHome()}
   if(v==="practice"){if(!S||S.pack.id!==P.pack)startSession();else{syncControls();renderStage(false)}}
-  if(v==="words")renderWords();
+  if(v==="words")renderWords(v!==lastView);
   if(v==="progress"){confirmReset=false;$("#resetBtn").textContent="Natijalarni tozalash";renderProgress()}
+  if(v==="board"){loadBoard();boardT=setInterval(()=>{if(!document.hidden)loadBoard()},10000)}
+  if(v==="admin"){loadAdmin();loadAdminDetail();adminT=setInterval(()=>{if(!document.hidden)loadAdmin()},10000)}
   lastView=v;
 }
 window.addEventListener("hashchange",route);
-route();
+boot().then(()=>{
+  if(!me){go("auth");return}
+  route();
+});

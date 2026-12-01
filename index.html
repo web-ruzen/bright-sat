@@ -13,20 +13,43 @@
   <header class="bar">
     <a class="brand" href="#home"><span class="logo"><span>B<small>SAT</small></span></span>BRIGHT SAT</a>
     <nav aria-label="Bo'limlar">
-      <a href="#home" data-nav="home">Bosh sahifa</a>
-      <a href="#practice" data-nav="practice">Mashq</a>
-      <a href="#words" data-nav="words">So'zlar</a>
-      <a href="#progress" data-nav="progress">Natijalar</a>
+      <a href="#home" data-nav="home" data-role="user" hidden>Bosh sahifa</a>
+      <a href="#practice" data-nav="practice" data-role="user" hidden>Mashq</a>
+      <a href="#words" data-nav="words" data-role="all" hidden>So'zlar</a>
+      <a href="#board" data-nav="board" data-role="all" hidden>Reyting</a>
+      <a href="#progress" data-nav="progress" data-role="user" hidden>Natijalar</a>
+      <a href="#admin" data-nav="admin" data-role="admin" hidden>Foydalanuvchilar</a>
       <button type="button" id="themeBtn">Tungi rejim</button>
+      <span class="who" id="who" hidden><b id="whoName"></b><button type="button" id="logoutBtn">Chiqish</button></span>
     </nav>
   </header>
 
   <main>
-    <section id="v-home">
+    <section id="v-auth" class="view" hidden>
+      <div class="auth">
+        <div>
+          <div class="eyebrow">SAT lug'at to'plami</div>
+          <h2 id="authTitle">Kirish</h2>
+        </div>
+        <div class="seg" role="group" aria-label="Kirish usuli" id="authSeg">
+          <button type="button" data-auth="login" aria-pressed="true">Kirish</button>
+          <button type="button" data-auth="register" aria-pressed="false">Ro'yxatdan o'tish</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field"><label class="lbl" for="authUser">Login</label><input type="text" id="authUser" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="30"></div>
+          <div class="field"><label class="lbl" for="authPass">Parol</label><input type="password" id="authPass" autocomplete="current-password" maxlength="100"></div>
+          <p class="hint" id="authHint"></p>
+          <p class="fb bad" id="authErr" role="alert"></p>
+          <button class="btn primary" type="submit" id="authBtn">Kirish</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="v-home" hidden>
       <div class="hero">
         <div class="eyebrow">SAT lug'at to'plami</div>
         <h1>So'zlaringizni tanlang.</h1>
-        <p>60 ta so'zdan oraliqni tanlang. Bir vaqtda oltitadan o'rganing.</p>
+        <p id="heroLine">So'z oraliqini tanlang. Bir vaqtda oltitadan o'rganing.</p>
         <svg viewBox="0 0 340 230" aria-hidden="true">
           <g class="leaf"><path d="M262 0C300 8 328 40 318 82C284 72 258 40 262 0Z" fill="var(--leaf)"/><path d="M262 0C285 30 305 55 318 82" fill="none" stroke="var(--book1)" stroke-width="2"/><path d="M300 0C322 10 336 30 336 50C316 46 302 26 300 0Z" fill="var(--leaf)" opacity=".8"/></g>
           <rect x="20" y="108" width="46" height="96" rx="9" fill="var(--wood)"/>
@@ -40,6 +63,15 @@
         <div>
           <div class="sec-head"><h2>So'z oraliqlari</h2><button type="button" class="link" id="rndBtn">Tasodifiy oraliq</button></div>
           <div class="ranges" id="ranges"></div>
+          <div class="pager">
+            <button type="button" class="btn" id="pgPrev">Oldingi</button>
+            <span id="pgInfo"></span>
+            <button type="button" class="btn" id="pgNext">Keyingi</button>
+          </div>
+          <form class="jump" id="jump">
+            <div class="field"><label class="lbl" for="jumpIn">So'z raqamiga o'tish</label><input type="number" id="jumpIn" min="1" inputmode="numeric"></div>
+            <button class="btn" type="submit">O'tish</button>
+          </form>
         </div>
         <div class="panel" id="panel"></div>
       </div>
@@ -70,20 +102,61 @@
       </div>
       <div class="field find"><label class="lbl" for="wq">Qidirish</label><input type="search" id="wq" placeholder="So'z yoki ta'rif" autocomplete="off"></div>
       <div class="all"><ul class="words" id="allWords"></ul></div>
+      <div class="more"><button type="button" class="btn" id="moreWords" hidden>Yana ko'rsatish</button></div>
+    </section>
+
+    <section id="v-board" class="view" hidden>
+      <div class="head">
+        <h2>Reyting</h2>
+        <p>Eng ko'p so'z o'rganganlar yuqorida turadi. Reyting o'zi yangilanadi.</p>
+      </div>
+      <p class="meta mine" id="boardMe"></p>
+      <ol class="lb" id="boardList"></ol>
+      <p class="meta" id="boardMeta"></p>
     </section>
 
     <section id="v-progress" class="view" hidden>
       <div class="head">
         <h2>Natijalar</h2>
-        <p>Natijalar faqat shu brauzerda saqlanadi.</p>
+        <p>Natijalar hisobingizda saqlanadi, istalgan qurilmada ko'rasiz.</p>
       </div>
       <div class="stats" id="stats"></div>
       <div class="rows" id="rows"></div>
       <button class="btn reset" id="resetBtn">Natijalarni tozalash</button>
     </section>
+
+    <section id="v-admin" class="view" hidden>
+      <div class="head">
+        <h2>Foydalanuvchilar</h2>
+        <p id="adminLine">Hamma foydalanuvchilarning natijalari.</p>
+      </div>
+      <div class="cols admin">
+        <div>
+          <div class="field find"><label class="lbl" for="aq">Qidirish</label><input type="search" id="aq" placeholder="Login" autocomplete="off"></div>
+          <ol class="lb adm" id="adminList"></ol>
+        </div>
+        <div class="panel" id="adminDetail"></div>
+      </div>
+    </section>
   </main>
 </div>
 
+<script src="words/part-00.js"></script>
+<script src="words/part-01.js"></script>
+<script src="words/part-02.js"></script>
+<script src="words/part-03.js"></script>
+<script src="words/part-04.js"></script>
+<script src="words/part-05.js"></script>
+<script src="words/part-06.js"></script>
+<script src="words/part-07.js"></script>
+<script src="words/part-08.js"></script>
+<script src="words/part-09.js"></script>
+<script src="words/part-10.js"></script>
+<script src="words/part-11.js"></script>
+<script src="words/part-12.js"></script>
+<script src="words/part-13.js"></script>
+<script src="words/part-14.js"></script>
+<script src="words/part-15.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
