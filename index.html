@@ -29,16 +29,12 @@
       <div class="auth">
         <div>
           <div class="eyebrow">SAT lug'at to'plami</div>
-          <h2 id="authTitle">Kirish</h2>
-        </div>
-        <div class="seg" role="group" aria-label="Kirish usuli" id="authSeg">
-          <button type="button" data-auth="login" aria-pressed="true">Kirish</button>
-          <button type="button" data-auth="register" aria-pressed="false">Ro'yxatdan o'tish</button>
+          <h2>Kirish</h2>
         </div>
         <form id="authForm" novalidate>
           <div class="field"><label class="lbl" for="authUser">Login</label><input type="text" id="authUser" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="30"></div>
           <div class="field"><label class="lbl" for="authPass">Parol</label><input type="password" id="authPass" autocomplete="current-password" maxlength="100"></div>
-          <p class="hint" id="authHint"></p>
+          <p class="hint">Hisobni administrator beradi. Login va parolni undan oling.</p>
           <p class="fb bad" id="authErr" role="alert"></p>
           <button class="btn primary" type="submit" id="authBtn">Kirish</button>
         </form>
@@ -80,14 +76,14 @@
     <section id="v-practice" class="view" hidden>
       <div class="head">
         <h2>Mashq</h2>
-        <p>Juftlang, eslang yoki bo'sh joyni to'ldiring. So'z uch marta to'g'ri topilsa, o'rganilgan hisoblanadi.</p>
+        <p>Eslang, juftlang yoki bo'sh joyni to'ldiring. So'z uch marta to'g'ri topilsa, o'rganilgan hisoblanadi.</p>
       </div>
       <div class="controls">
         <div class="field"><label class="lbl" for="packSel">Oraliq</label><select id="packSel"></select></div>
         <div class="field"><span class="lbl" id="modeLbl">Rejim</span>
           <div class="seg" role="group" aria-labelledby="modeLbl" id="modeSeg">
-            <button data-mode="match">Juftlash</button>
             <button data-mode="recall">Eslash</button>
+            <button data-mode="match">Juftlash</button>
             <button data-mode="context">Kontekstda</button>
           </div>
         </div>
@@ -132,6 +128,7 @@
       </div>
       <div class="cols admin">
         <div>
+          <button type="button" class="btn primary add-user" id="addUserBtn">Yangi foydalanuvchi qo'shish</button>
           <div class="field find"><label class="lbl" for="aq">Qidirish</label><input type="search" id="aq" placeholder="Login" autocomplete="off"></div>
           <ol class="lb adm" id="adminList"></ol>
         </div>

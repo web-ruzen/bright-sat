@@ -237,3 +237,10 @@ nav .who button{padding:6px 10px}
 .adm-tools .field input{width:100%}
 .btn.danger{color:var(--bad);border-color:var(--bad)}
 .btn.danger:hover{background:var(--bad-bg)}
+
+/* admin: yangi foydalanuvchi kartasi */
+.add-user{width:100%;margin-bottom:16px}
+.cred{display:flex;flex-direction:column;gap:12px;margin:0 0 4px}
+.cred-row{display:grid;grid-template-columns:4.5rem minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.cred-row code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.15rem;font-weight:600;color:var(--ink);letter-spacing:.02em;overflow-wrap:anywhere;user-select:all}
+@media (max-width:560px){.cred-row{grid-template-columns:1fr auto}.cred-row .lbl{grid-column:1/-1}}

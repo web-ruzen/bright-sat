@@ -41,16 +41,43 @@ module.exports = L.handler(["GET", "POST"], async (req, res) => {
   }
 
   const b = L.body(req);
+
+  // Yangi foydalanuvchi: login va parolni tizim o'zi yaratadi. Parol faqat shu javobda ko'rsatiladi (bazada faqat hash saqlanadi).
+  if (b.action === "create") {
+    L.limit("create", 60, 60 * 60 * 1000);
+    const password = L.genPassword();
+    const password_hash = L.hashPassword(password);
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const username = L.genLogin();
+      if (L.RESERVED.has(username)) continue;
+      const r = await L.sb("users", {
+        method: "POST",
+        headers: { Prefer: "return=representation" },
+        body: { username, password_hash, role: "user" },
+      });
+      if (r.status === 409) continue; // login band, boshqasini sinaymiz
+      if (!r.ok || !r.data || !r.data[0]) throw L.dbErr(r, "Foydalanuvchi yaratib bo'lmadi.");
+      return L.send(res, 201, { username, password });
+    }
+    throw L.httpError(500, "Bo'sh login topilmadi. Qayta urinib ko'ring.");
+  }
+
   const username = L.normUser(b.username);
   if (!L.validUsername(username)) throw L.httpError(400, "Noto'g'ri login.");
 
+  // O'chirish: foydalanuvchi bilan birga uning hamma natijalari (reytingdagi o'rni ham) o'chadi, login esa bo'shaydi.
   if (b.action === "delete") {
-    const r = await L.sb("users?role=eq.user&username=eq." + encodeURIComponent(username), {
-      method: "DELETE",
-      headers: { Prefer: "return=representation" },
-    });
-    if (!r.ok) throw L.httpError(502, "O'chirib bo'lmadi.");
-    if (!r.data.length) throw L.httpError(404, "Foydalanuvchi topilmadi.");
+    const u = await L.sb("users?select=id&role=eq.user&username=eq." + encodeURIComponent(username) + "&limit=1");
+    if (!u.ok) throw L.dbErr(u, "Bazadan o'qib bo'lmadi");
+    if (!u.data.length) throw L.httpError(404, "Foydalanuvchi topilmadi.");
+    const id = encodeURIComponent(u.data[0].id);
+
+    const p1 = await L.sb("progress?user_id=eq." + id, { method: "DELETE" });
+    if (!p1.ok) throw L.dbErr(p1, "Natijalarni o'chirib bo'lmadi.");
+    const r = await L.sb("users?role=eq.user&id=eq." + id, { method: "DELETE", headers: { Prefer: "return=representation" } });
+    if (!r.ok) throw L.dbErr(r, "O'chirib bo'lmadi.");
+    // Shu orada kelib qolgan natija bo'lsa, uni ham tozalaymiz.
+    await L.sb("progress?user_id=eq." + id, { method: "DELETE" });
     return L.send(res, 200, { ok: true });
   }
 

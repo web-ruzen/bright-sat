@@ -88,6 +88,17 @@ function safeEq(a, b) {
   return crypto.timingSafeEqual(x, y);
 }
 
+/* ---------- Avtomatik login va parol (admin yangi foydalanuvchi qo'shganda) ---------- */
+const PASS_CHARS = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // o/0, l/1/I kabi chalkash belgilarsiz
+function genPassword(n = 10) {
+  let s = "";
+  for (let i = 0; i < n; i++) s += PASS_CHARS[crypto.randomInt(PASS_CHARS.length)];
+  return s;
+}
+function genLogin() {
+  return "sat" + String(crypto.randomInt(0, 100000)).padStart(5, "0");
+}
+
 /* ---------- Sessiya (imzolangan cookie) ---------- */
 function secret() {
   const s = env().secret;
@@ -197,7 +208,7 @@ function handler(methods, fn) {
 
 module.exports = {
   WORDS, ADMIN_USER, RESERVED, httpError, dbErr, env, sb, sbAll,
-  hashPassword, verifyPassword, DUMMY_HASH, safeEq,
+  hashPassword, verifyPassword, DUMMY_HASH, safeEq, genPassword, genLogin,
   setSession, clearSession, getSession, requireUser,
   send, body, ip, normUser, validUsername, validPassword, limit, handler,
 };

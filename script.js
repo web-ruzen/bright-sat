@@ -5,7 +5,7 @@ const PACKS=[];
 for(let i=0;i<ALL.length;i+=6)PACKS.push({words:ALL.slice(i,i+6)});
 PACKS.forEach((p,i)=>{p.id="p"+(i+1);p.label=(i*6+1)+"–"+(i*6+p.words.length);p.words.forEach((w,j)=>w.n=i*6+j+1)});
 const TOTAL=ALL.length;
-const MODE_NAME={match:"Juftlash",recall:"Eslash",context:"Kontekstda"};
+const MODE_NAME={recall:"Eslash",match:"Juftlash",context:"Kontekstda"};
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -25,7 +25,7 @@ async function api(path,method,data){
     const r=await fetch("/api/"+path,{method:method||"GET",credentials:"same-origin",cache:"no-store",
       headers:data?{"Content-Type":"application/json"}:undefined,body:data?JSON.stringify(data):undefined});
     let j=null;try{j=await r.json()}catch(e){}
-    if(r.status===401&&me&&path!=="login"&&path!=="register")sessionLost();
+    if(r.status===401&&me&&path!=="login")sessionLost();
     return{ok:r.ok,status:r.status,data:j||{}};
   }catch(e){return{ok:false,status:0,data:{error:"Internet bilan aloqa yo'q. Ulanishni tekshiring."}}}
 }
@@ -57,7 +57,7 @@ const packDone=p=>p.words.filter(w=>lvl(w[0])>=3).length;
 const dots=n=>'<span class="dots" role="img" aria-label="3 tadan '+n+'">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join("")+'</span>';
 const getPack=id=>PACKS.find(p=>p.id===id);
 
-let P={pack:PACKS[0].id,mode:"match"};
+let P={pack:PACKS[0].id,mode:"recall"};
 let selIdx=0,S=null,animIn=true;
 
 /* ---------- mavzu (kunduzgi / tungi) ---------- */
@@ -71,28 +71,13 @@ $("#themeBtn").addEventListener("click",()=>{
 });
 themeLabel();
 
-/* ---------- kirish / ro'yxatdan o'tish ---------- */
-let authMode="login";
-function syncAuth(){
-  $$("[data-auth]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.auth===authMode));
-  const login=authMode==="login";
-  $("#authTitle").textContent=login?"Kirish":"Ro'yxatdan o'tish";
-  $("#authBtn").textContent=login?"Kirish":"Hisob yaratish";
-  $("#authPass").autocomplete=login?"current-password":"new-password";
-  $("#authHint").textContent=login?"Hisobingiz yo'qmi? Yuqoridan \"Ro'yxatdan o'tish\" ni tanlang.":"Login: 3–30 ta kichik lotin harfi, raqam, nuqta yoki pastki chiziq. Parol: kamida 6 ta belgi.";
-  $("#authErr").textContent="";
-}
-$("#authSeg").addEventListener("click",e=>{const b=e.target.closest("[data-auth]");if(!b)return;authMode=b.dataset.auth;syncAuth()});
+/* ---------- kirish ---------- */
 $("#authForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const u=$("#authUser").value.trim().toLowerCase(),p=$("#authPass").value,err=$("#authErr"),btn=$("#authBtn");
   if(!u||!p){err.textContent="Login va parolni kiriting.";return}
-  if(authMode==="register"){
-    if(!/^[a-z0-9_.]{3,30}$/.test(u)){err.textContent="Login 3–30 ta kichik lotin harfi, raqam, nuqta yoki pastki chiziqdan iborat bo'lsin.";return}
-    if(p.length<6){err.textContent="Parol kamida 6 ta belgidan iborat bo'lsin.";return}
-  }
   err.textContent="";btn.disabled=true;
-  const r=await api(authMode,"POST",{username:u,password:p});
+  const r=await api("login","POST",{username:u,password:p});
   btn.disabled=false;
   if(!r.ok){err.textContent=r.data.error||"Xatolik yuz berdi. Qayta urinib ko'ring.";return}
   $("#authPass").value="";
@@ -140,8 +125,8 @@ function renderHome(){
   const pn=$("#panel");replay(pn,"flipx");
   pn.innerHTML='<div class="eyebrow">Tanlangan oraliq</div><h2>'+p.label+' so\'zlar</h2>'+
     '<ul class="wl">'+p.words.map(w=>'<li'+(lvl(w[0])>=3?' class="got"':'')+'>'+esc(w[0])+'</li>').join("")+'</ul>'+
-    '<div class="actions"><button class="btn primary" data-go="match">'+p.label+' so\'zlarni o\'rganish</button>'+
-    '<button class="btn" data-go="recall">Eslash</button><button class="btn" data-go="context">Kontekstda</button></div>'+
+    '<div class="actions"><button class="btn primary" data-go="recall">'+p.label+' so\'zlarni o\'rganish</button>'+
+    '<button class="btn" data-go="match">Juftlash</button><button class="btn" data-go="context">Kontekstda</button></div>'+
     '<ul class="words">'+p.words.map(w=>'<li><span><b>'+esc(w[0])+'</b><em>'+esc(w[1])+'</em></span><span class="def">'+esc(w[2])+'</span>'+dots(lvl(w[0]))+'</li>').join("")+'</ul>'+
     '<p class="meta">'+p.words.length+' ta so\'z · 3 ta mashq rejimi · '+done+' ta o\'rganilgan</p>';
 }
@@ -367,6 +352,20 @@ function renderAdminList(){
   $("#adminList").innerHTML=list.length?list.map(u=>'<li><button type="button" class="row-btn" data-u="'+esc(u.username)+'" aria-pressed="'+(u.username===adminSel)+'"><span class="rk">'+u.rank+'</span><span class="nm">'+esc(u.username)+'</span><span class="n"><b>'+u.learned+'</b> o\'rganilgan</span><span class="n2">'+u.started+' boshlangan</span></button></li>').join(""):'<li class="none">'+(adminUsers.length?"Hech narsa topilmadi.":"Hali foydalanuvchi yo'q.")+'</li>';
 }
 $("#aq").addEventListener("input",renderAdminList);
+$("#addUserBtn").addEventListener("click",async()=>{
+  const btn=$("#addUserBtn"),box=$("#adminDetail");
+  btn.disabled=true;
+  const r=await api("admin","POST",{action:"create"});
+  btn.disabled=false;
+  adminSel=null;confirmDel=false;
+  if(!r.ok){box.innerHTML='<p class="fb bad">'+esc(r.data.error||"Foydalanuvchi yaratib bo'lmadi.")+'</p>';return}
+  const d=r.data;
+  box.innerHTML='<div class="eyebrow">Yangi foydalanuvchi</div><h2>Hisob tayyor</h2>'+
+    '<div class="cred"><div class="cred-row"><span class="lbl">Login</span><code id="credUser">'+esc(d.username)+'</code><button type="button" class="btn" data-copy="credUser">Nusxalash</button></div>'+
+    '<div class="cred-row"><span class="lbl">Parol</span><code id="credPass">'+esc(d.password)+'</code><button type="button" class="btn" data-copy="credPass">Nusxalash</button></div></div>'+
+    '<p class="meta">Parol faqat hozir ko\'rsatiladi, keyin ko\'rib bo\'lmaydi. Nusxalab, foydalanuvchiga bering. Bu login faqat shu odamniki bo\'ladi, hisob o\'chirilmaguncha boshqa hech kim egallay olmaydi.</p>';
+  renderAdminList();await loadAdmin();
+});
 $("#adminList").addEventListener("click",e=>{
   const b=e.target.closest("[data-u]");if(!b)return;
   adminSel=b.dataset.u;confirmDel=false;renderAdminList();loadAdminDetail();
@@ -399,9 +398,16 @@ $("#adminDetail").addEventListener("submit",async e=>{
   if(r.ok)$("#newPass").value="";
 });
 $("#adminDetail").addEventListener("click",async e=>{
+  const cp=e.target.closest("[data-copy]");
+  if(cp){
+    const t=$("#"+cp.dataset.copy).textContent;
+    try{await navigator.clipboard.writeText(t);cp.textContent="Nusxalandi"}
+    catch(err){const rg=document.createRange();rg.selectNodeContents($("#"+cp.dataset.copy));const sel=getSelection();sel.removeAllRanges();sel.addRange(rg);cp.textContent="Belgilandi, nusxalang"}
+    return;
+  }
   if(e.target.id!=="delBtn")return;
   const b=e.target;
-  if(!confirmDel){confirmDel=true;b.textContent="“"+adminSel+"” ni o'chirish uchun yana bosing";return}
+  if(!confirmDel){confirmDel=true;b.textContent="“"+adminSel+"” va uning natijalarini o'chirish uchun yana bosing";return}
   const r=await api("admin","POST",{action:"delete",username:adminSel});
   confirmDel=false;
   if(r.ok){adminSel=null;await loadAdmin();loadAdminDetail()}
@@ -422,7 +428,7 @@ function route(){
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   $$("[data-nav]").forEach(a=>{if(a.dataset.nav===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v!==lastView)replay($("#v-"+v),"view-in");
-  if(v==="auth"){syncAuth();setTimeout(()=>$("#authUser").focus({preventScroll:true}),0)}
+  if(v==="auth"){$("#authErr").textContent="";setTimeout(()=>$("#authUser").focus({preventScroll:true}),0)}
   if(v==="home"){animIn=v!==lastView;renderHome()}
   if(v==="practice"){if(!S||S.pack.id!==P.pack)startSession();else{syncControls();renderStage(false)}}
   if(v==="words")renderWords(v!==lastView);
