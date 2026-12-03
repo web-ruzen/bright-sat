@@ -42,24 +42,21 @@ module.exports = L.handler(["GET", "POST"], async (req, res) => {
 
   const b = L.body(req);
 
-  // Yangi foydalanuvchi: login va parolni tizim o'zi yaratadi. Parol faqat shu javobda ko'rsatiladi (bazada faqat hash saqlanadi).
+  // Yangi foydalanuvchi: login ni admin yozadi, parolni tizim yaratadi ("sat" + 5 ta raqam). Parol faqat shu javobda ko'rsatiladi (bazada faqat hash saqlanadi).
   if (b.action === "create") {
     L.limit("create", 60, 60 * 60 * 1000);
+    const login = L.normUser(b.username);
+    if (!L.validUsername(login)) throw L.httpError(400, "Login noto'g'ri. 3-30 ta harf, raqam, nuqta yoki pastki chiziq yozing.");
+    if (L.RESERVED.has(login)) throw L.httpError(409, "Bu login band.");
     const password = L.genPassword();
-    const password_hash = L.hashPassword(password);
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const username = L.genLogin();
-      if (L.RESERVED.has(username)) continue;
-      const r = await L.sb("users", {
-        method: "POST",
-        headers: { Prefer: "return=representation" },
-        body: { username, password_hash, role: "user" },
-      });
-      if (r.status === 409) continue; // login band, boshqasini sinaymiz
-      if (!r.ok || !r.data || !r.data[0]) throw L.dbErr(r, "Foydalanuvchi yaratib bo'lmadi.");
-      return L.send(res, 201, { username, password });
-    }
-    throw L.httpError(500, "Bo'sh login topilmadi. Qayta urinib ko'ring.");
+    const r = await L.sb("users", {
+      method: "POST",
+      headers: { Prefer: "return=representation" },
+      body: { username: login, password_hash: L.hashPassword(password), role: "user" },
+    });
+    if (r.status === 409) throw L.httpError(409, "Bu login band. Boshqa login yozing.");
+    if (!r.ok || !r.data || !r.data[0]) throw L.dbErr(r, "Foydalanuvchi yaratib bo'lmadi.");
+    return L.send(res, 201, { username: login, password });
   }
 
   const username = L.normUser(b.username);

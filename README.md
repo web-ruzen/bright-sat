@@ -15,7 +15,7 @@ SAT inglizcha so'zlarini o'rganish uchun web-ilova. Interfeys va ta'riflar o'zbe
 - **So'zlar** — 2400 ta so'zning ro'yxati va qidiruv.
 - **Natijalar** — o'rganilgan so'zlar, har 60 ta so'z bo'yicha holat.
 - **Reyting** — eng ko'p so'z o'rganganlar yuqorida; har 10 soniyada o'zi yangilanadi.
-- **Foydalanuvchilar** (faqat admin) — foydalanuvchilar ro'yxati, yangi foydalanuvchi qo'shish (login va parolni tizim o'zi yaratadi, parol bir marta ko'rsatiladi), parolni almashtirish va o'chirish (natijalari va reytingdagi o'rni ham o'chadi).
+- **Foydalanuvchilar** (faqat admin) — foydalanuvchilar ro'yxati, yangi foydalanuvchi qo'shish (loginni admin yozadi, parolni tizim "sat" + 5 raqam qilib yaratadi va bir marta ko'rsatadi), parolni almashtirish va o'chirish (natijalari va reytingdagi o'rni ham o'chadi).
 
 ## Qoidalar
 - So'z 3 marta to'g'ri topilsa, "o'rganilgan" bo'ladi.

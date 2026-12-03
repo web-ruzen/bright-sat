@@ -352,50 +352,31 @@ function renderAdminList(){
   $("#adminList").innerHTML=list.length?list.map(u=>'<li><button type="button" class="row-btn" data-u="'+esc(u.username)+'" aria-pressed="'+(u.username===adminSel)+'"><span class="rk">'+u.rank+'</span><span class="nm">'+esc(u.username)+'</span><span class="n"><b>'+u.learned+'</b> o\'rganilgan</span><span class="n2">'+u.started+' boshlangan</span></button></li>').join(""):'<li class="none">'+(adminUsers.length?"Hech narsa topilmadi.":"Hali foydalanuvchi yo'q.")+'</li>';
 }
 $("#aq").addEventListener("input",renderAdminList);
-$("#addUserBtn").addEventListener("click",async()=>{
-  const btn=$("#addUserBtn"),box=$("#adminDetail");
-  btn.disabled=true;
-  const r=await api("admin","POST",{action:"create"});
+$("#addUserBtn").addEventListener("click",()=>{
+  adminSel=null;confirmDel=false;renderAdminList();
+  $("#adminDetail").innerHTML='<div class="eyebrow">Yangi foydalanuvchi</div><h2>Login yozing</h2>'+
+    '<form id="newUserForm" novalidate><div class="field"><label class="lbl" for="newLogin">Login</label>'+
+    '<input id="newLogin" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30"></div>'+
+    '<p class="meta">3-30 ta kichik harf, raqam, nuqta yoki pastki chiziq. Parolni tizim o\'zi yaratadi.</p>'+
+    '<p class="fb bad" id="newUserErr" role="alert"></p>'+
+    '<button type="submit" class="btn primary" id="newUserBtn">Hisob yaratish</button></form>';
+  setTimeout(()=>{const f=$("#newLogin");f&&f.focus()},50);
+});
+$("#adminDetail").addEventListener("submit",async e=>{
+  if(e.target.id!=="newUserForm")return;
+  e.preventDefault();
+  const login=$("#newLogin").value.trim().toLowerCase(),err=$("#newUserErr"),btn=$("#newUserBtn"),box=$("#adminDetail");
+  if(!/^[a-z0-9_.]{3,30}$/.test(login)){err.textContent="Login 3-30 ta kichik harf, raqam, nuqta yoki pastki chiziqdan iborat bo'lsin.";return}
+  err.textContent="";btn.disabled=true;
+  const r=await api("admin","POST",{action:"create",username:login});
   btn.disabled=false;
-  adminSel=null;confirmDel=false;
-  if(!r.ok){box.innerHTML='<p class="fb bad">'+esc(r.data.error||"Foydalanuvchi yaratib bo'lmadi.")+'</p>';return}
+  if(!r.ok){err.textContent=r.data.error||"Foydalanuvchi yaratib bo'lmadi. Qayta urinib ko'ring.";return}
   const d=r.data;
   box.innerHTML='<div class="eyebrow">Yangi foydalanuvchi</div><h2>Hisob tayyor</h2>'+
     '<div class="cred"><div class="cred-row"><span class="lbl">Login</span><code id="credUser">'+esc(d.username)+'</code><button type="button" class="btn" data-copy="credUser">Nusxalash</button></div>'+
     '<div class="cred-row"><span class="lbl">Parol</span><code id="credPass">'+esc(d.password)+'</code><button type="button" class="btn" data-copy="credPass">Nusxalash</button></div></div>'+
     '<p class="meta">Parol faqat hozir ko\'rsatiladi, keyin ko\'rib bo\'lmaydi. Nusxalab, foydalanuvchiga bering. Bu login faqat shu odamniki bo\'ladi, hisob o\'chirilmaguncha boshqa hech kim egallay olmaydi.</p>';
-  renderAdminList();await loadAdmin();
-});
-$("#adminList").addEventListener("click",e=>{
-  const b=e.target.closest("[data-u]");if(!b)return;
-  adminSel=b.dataset.u;confirmDel=false;renderAdminList();loadAdminDetail();
-});
-async function loadAdminDetail(){
-  const box=$("#adminDetail");
-  if(!adminSel){box.innerHTML='<div class="eyebrow">Tanlang</div><p class="meta">Natijalarini ko\'rish uchun ro\'yxatdan foydalanuvchini tanlang.</p>';return}
-  const name=adminSel;
-  const r=await api("admin?user="+encodeURIComponent(name));
-  if(adminSel!==name)return;
-  if(!r.ok){box.innerHTML='<p class="fb bad">'+esc(r.data.error||"Yuklab bo'lmadi.")+'</p>';return}
-  const d=r.data;
-  const info=new Map(ALL.map(w=>[w[0],w]));
-  box.innerHTML='<div class="eyebrow">Foydalanuvchi</div><h2>'+esc(d.username)+'</h2>'+
-    '<p class="adm-facts"><span><b>'+d.learned+'</b> o\'rganilgan</span><span><b>'+d.started+'</b> boshlangan</span><span>Ro\'yxatdan o\'tgan: <b>'+esc(fmtDate(d.created_at))+'</b></span></p>'+
-    '<ul class="words">'+(d.words.length?d.words.slice(0,300).map(w=>{const x=info.get(w.word);return '<li><span><b>'+esc(w.word)+'</b>'+(x?'<em>'+esc(x[2].replace(/[.]$/,""))+'</em>':'')+'</span>'+dots(w.level)+'</li>'}).join(""):'<li><span class="meta">Hali so\'z boshlanmagan.</span></li>')+'</ul>'+
-    (d.words.length>300?'<p class="meta">Eng so\'nggi 300 ta so\'z ko\'rsatildi (jami '+d.words.length+').</p>':'')+
-    '<div class="adm-tools"><form class="row2" id="passForm"><div class="field" style="flex:1 1 180px"><label class="lbl" for="newPass">Yangi parol</label><input type="text" id="newPass" autocomplete="off" maxlength="100"></div><button class="btn" type="submit">Parolni almashtirish</button></form>'+
-    '<p class="fb" id="admMsg" aria-live="polite"></p>'+
-    '<div><button type="button" class="btn danger" id="delBtn">Foydalanuvchini o\'chirish</button></div></div>';
-}
-$("#adminDetail").addEventListener("submit",async e=>{
-  if(e.target.id!=="passForm")return;
-  e.preventDefault();
-  const msg=$("#admMsg"),p=$("#newPass").value;
-  if(p.length<6){msg.className="fb bad";msg.textContent="Parol kamida 6 ta belgidan iborat bo'lsin.";return}
-  const r=await api("admin","POST",{action:"setpass",username:adminSel,password:p});
-  msg.className="fb "+(r.ok?"good":"bad");
-  msg.textContent=r.ok?"Parol almashtirildi.":(r.data.error||"Xatolik yuz berdi.");
-  if(r.ok)$("#newPass").value="";
+  await loadAdmin();
 });
 $("#adminDetail").addEventListener("click",async e=>{
   const cp=e.target.closest("[data-copy]");
